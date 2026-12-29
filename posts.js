@@ -13,14 +13,23 @@ const posts = {
     ]
   },
   "p919": {
-    "count": 5,
+    "count": 6,
     "caption": "",
     "alt": [
+      "Cars with JJ · Porsche 919 Hybrid. AI-generated front view of a white race car with a red 919 number panel.",
       "The white number 19 Porsche won Le Mans in 2015 after 395 laps.",
       "A 2.0-litre turbo V4 drives the rear wheels and an electric motor drives the front under boost.",
       "The 919 recovered energy from braking and an exhaust turbine.",
       "Three consecutive Le Mans victories from 2015 to 2017.",
       "Timo Bernhard set a Nürburgring Nordschleife record in the 919 Evo in 2018."
+    ],
+    "images": [
+      "p919-cover.png",
+      "p919-1.jpg",
+      "p919-2.jpg",
+      "p919-3.jpg",
+      "p919-4.jpg",
+      "p919-5.jpg"
     ]
   }
 }

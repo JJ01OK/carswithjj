@@ -14,8 +14,9 @@ function show(n){
  el('counter').innerHTML=`<span class="red">${String(current+1).padStart(2,'0')}</span> / ${String(cars.length).padStart(2,"0")}`
 }
 const normalize = s => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')
+function slideFile(car,i){return posts[car.slug].images?.[i] || car.slug+'-'+(i+1)+'.jpg'}
 function filterCars(q){
- el('grid').innerHTML=cars.map((c,i)=>normalize([c.make,c.model,...c.spec].join(' ')).includes(normalize(q))?`<button class="card" onclick="detail(${i})"><img class="thumb" loading="lazy" src="${c.slug}-1.jpg" alt=""><small>${c.spec[0]} · ${c.spec[2]}</small><h3>${c.make} ${c.model}</h3></button>`:'').join('')||'No cars found. Try another search.'
+ el('grid').innerHTML=cars.map((c,i)=>normalize([c.make,c.model,...c.spec].join(' ')).includes(normalize(q))?`<button class="card" onclick="detail(${i})"><img class="thumb" loading="lazy" src="${slideFile(c,0)}" alt=""><small>${c.spec[0]} · ${c.spec[2]}</small><h3>${c.make} ${c.model}</h3></button>`:'').join('')||'No cars found. Try another search.'
 }
 function openPanel(title,html){el('heading').textContent=title;el('body').innerHTML=html;if(!el('modal').open)el('modal').showModal();else el('modal').querySelector('.close').focus();el('modal').scrollTop=0}
 function table(ids){return '<table>'+labels.map((label,k)=>'<tr><th>'+label+'</th>'+ids.map(i=>'<td>'+cars[i].spec[k]+'</td>').join('')+'</tr>').join('')+'</table>'}
@@ -27,7 +28,7 @@ function detail(i){
  const frame=el('frame')
  function turn(delta){
   slide=(slide+delta+post.count)%post.count
-  frame.src=c.slug+'-'+(slide+1)+'.jpg'
+  frame.src=slideFile(c,slide)
   frame.alt=post.alt[slide]
   el('position').textContent=(slide+1)+' / '+post.count
  }

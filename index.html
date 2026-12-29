@@ -28,10 +28,11 @@ dialog:has(.spread){width:min(1000px,96%);max-height:94dvh}
 details{border-block:1px solid #bbb;margin:18px 0;padding:14px 0}summary{cursor:pointer}
 @media(max-width:760px){.spread{display:block}#frame{height:auto;aspect-ratio:4/5;max-height:64dvh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}nav{gap:10px}.logo{font-size:24px}}
 @media(max-width:420px){td,th{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}dialog .row{gap:8px}}
+.thumb[src="p919-cover.png"]{background:linear-gradient(#c4c4c6 10%,#9b9a9e 90%)}
 </style>
 <header><a class="logo" href="#">Cars <i>with</i> JJ<span class="red">.</span></a><nav><a href="#archive">Archive</a><button onclick="compare()">Compare</button><a href="https://www.instagram.com/carswithjj_/">Instagram</a></nav></header>
 <main><div class="copy" id="story" aria-live="polite"></div><div class="visual"><div id="hero"></div><div class="row controls"><small id="counter"></small><div class="line"></div><button aria-label="Previous car" onclick="show(current+cars.length-1)">←</button><button aria-label="Next car" onclick="show(current+1)">→</button></div></div></main>
 <section id="archive"><div class="row head"><h2>The archive</h2><input type="search" aria-label="Search cars" placeholder="Search make or model" oninput="filterCars(this.value)"></div><div id="grid"></div></section>
 <footer><a href="https://www.instagram.com/carswithjj_/">@carswithjj_</a><button onclick="credits()">Photography & sources</button></footer>
 <dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="Close" onclick="modal.close()">×</button></div><div id="body"></div></dialog>
-<script src="posts.js"></script><script src="cars.js"></script></html>
+<script src="posts.js?v=919cover"></script><script src="cars.js?v=919cover"></script></html>
