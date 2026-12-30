@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cars with JJ — The Archive</title>
-<meta name="description" content="Browse JJ’s automotive photo archive, from a blue Ferrari F355 spotted in Japan to the Le Mans-winning Porsche 919 Hybrid.">
+<meta name="description" content="Browse JJ’s automotive photo archive, featuring a green Porsche Taycan, a blue Ferrari F355 spotted in Japan and the Le Mans-winning Porsche 919 Hybrid.">
 <meta property="og:title" content="Cars with JJ — The Archive">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Rare cars, street sightings and the stories behind them. Explore the archive by @carswithjj_.">
-<meta property="og:image" content="https://jj01ok.github.io/carswithjj/f355-1.jpg">
+<meta property="og:image" content="https://jj01ok.github.io/carswithjj/taycan-1.jpg">
 <meta property="og:url" content="https://jj01ok.github.io/carswithjj/">
 <style>
 *{box-sizing:border-box}
@@ -108,7 +108,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){input,select{font-size:16px}.close{width:44px;height:44px}}
 
 .thumb{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#171717}
-#grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin:30px auto}
+#grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px;margin:30px auto}
 dialog:has(.spread){width:min(1000px,96%);max-height:94dvh}
 .spread{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:32px;margin-top:20px}
 .spread>div:first-child{width:fit-content;min-width:0;max-width:100%;margin-inline:auto}
@@ -116,9 +116,18 @@ dialog:has(.spread){width:min(1000px,96%);max-height:94dvh}
 .turn button{height:48px;font-size:14px}.turn button:hover,summary:hover{color:#b3331c}
 #caption{white-space:pre-line;overflow-wrap:anywhere}
 details{border-block:1px solid #bbb;margin:18px 0;padding:14px 0}summary{cursor:pointer}
-@media(max-width:760px){.spread{display:block}#frame{max-height:64svh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}}
+@media(max-width:760px){.spread{display:block}#frame{max-height:64svh}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}}
 @media(max-width:420px){td,th{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}dialog .row{gap:8px}}
 .thumb[src="p919-cover.png"]{background:linear-gradient(#c4c4c6 10%,#9b9a9e 90%)}
+/* Frame the photograph below the cover lettering. The carousel keeps the full artwork. */
+#hero .cover img[src="taycan-1.jpg"]{object-position:center 76%}
+.pair .pic img[src="taycan-1.jpg"]{object-position:center 69%}
+@media(min-width:761px) and (max-aspect-ratio:5/4){
+  #hero .cover img[src="taycan-1.jpg"]{object-position:center 95%}
+}
+@media(min-width:761px) and (min-aspect-ratio:17/10),(max-width:760px) and (max-height:730px){
+  #hero .cover img[src="taycan-1.jpg"]{object-position:center 69%}
+}
 </style>
 <body>
 <div class="opening">
@@ -144,4 +153,5 @@ details{border-block:1px solid #bbb;margin:18px 0;padding:14px 0}summary{cursor:
 <section id="archive"><div class="row head"><h2>The archive</h2><input type="search" aria-label="Search cars" placeholder="Search make or model" oninput="filterCars(this.value)"></div><div id="grid"></div></section>
 <footer><a href="https://www.instagram.com/carswithjj_/">@carswithjj_</a><button onclick="credits()">Photography & sources</button></footer>
 <dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="Close" onclick="modal.close()">×</button></div><div id="body"></div></dialog>
-<script src="posts.js?v=919cover"></script><script src="cars.js?v=stable-feature-1"></script></body></html>
+<script src="posts.js?v=taycan-1"></script><script src="cars.js?v=taycan-1"></script></body></html>
+

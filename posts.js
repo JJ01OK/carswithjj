@@ -1,4 +1,16 @@
 const posts = {
+  "taycan": {
+    "count": 6,
+    "caption": "Whoever wrapped the presents knew exactly which Porsche was going next to the tree.\n\nThe green caught my eye first. My favourite detail, though, is the one you can’t see from outside.\n\nThe Taycan has a two-speed gearbox on its rear axle. First gear gives it a quick launch, while second keeps it efficient at higher speeds.\n\nOne last spot for 2026. If you could put any car under the tree, what would it be?\n\nPorsche Taycan · spotted.\n@carswithjj_\n\nCover and final slide adapted from my photo with AI. Photos 2–5 via Wikimedia Commons, credited on each slide.\n\n#PorscheTaycan #Porsche #CarSpotting #ElectricCars #CarsWithJJ",
+    "alt": [
+      "One Last Gift. A dark green Porsche Taycan beside a Christmas tree and matching wrapped presents.",
+      "Porsche showed the Mission E concept in 2015. Four years later, the Taycan became its first all-electric production car.",
+      "The Porsche crest on the steering wheel. The horse on the crest inspired the name Taycan, roughly meaning “lively young horse.”",
+      "The Taycan uses two gears on the rear axle for quick launches in first and efficiency at speed in second.",
+      "A purple Taycan Turbo GT on safety car duty at the Berlin Formula E race in May 2024.",
+      "A showroom Taycan and a greeting from Cars with JJ. Happy holidays and happy new year!"
+    ]
+  },
   "f355": {
     "count": 7,
     "caption": "I always pictured the F355 in red. Then I saw this one in Japan.\n\nThe way that deep blue catches the light over the front arches might’ve changed my mind.\n\nAnd yes, the plate says 355.\n\nWhat colour would you pick?\n\nSpotted by JJ\nPhotos 2–7 via Wikimedia Commons. Credits on each slide.\n\n#FerrariF355 #Ferrari #CarSpottingJapan #Pininfarina #SpottedByJJ",

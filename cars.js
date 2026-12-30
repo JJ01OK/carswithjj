@@ -1,4 +1,5 @@
 const catalogue=[
+{slug:'taycan',make:'Porsche',model:'Taycan',photo:'taycan-1.jpg',spec:['2019','Germany','Road','Electric','Varies by trim'],intro:'One last gift. Whoever wrapped the presents knew exactly which Porsche was going next to the tree.',note:'Porsche unveiled the Taycan in 2019. The Turbo and Turbo S were the first versions to arrive. Both used a two-speed gearbox on the rear axle.',url:'https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html'},
 {slug:'f355',make:'Ferrari',model:'F355',photo:'f355.png',spec:['1994','Italy','Road','3.5 L V8','380 PS'],intro:'When Ferrari still made art. A low nose, a pair of pop-up lights and a V8 that sings all the way to the redline.',note:'The name gives away two details. The 35 stands for 3.5 litres and the last 5 counts the valves in each cylinder. That’s 40 valves tucked under the rear deck.',url:'https://www.ferrari.com/en-EN/auto/f355-berlinetta'},
 {slug:'p919',make:'Porsche',model:'919 Hybrid',photo:'p919-2.jpg',spec:['2017','Germany','Endurance','2.0 L turbo V4','≈ 900 PS'],intro:'Four cylinders at the rear. An electric motor at the front. And a second life for wasted exhaust energy.',note:'The 919 recovered energy from front braking and from the exhaust stream. Both fed the battery that powered the front motor. The power figure combines the V4 and electric motor for the 2017 race season.',url:'https://newsroom.porsche.com/en/motorsports/porsche-world-premiere-monza-919-hybrid-2017-le-mans-prototype-13583.html'}]
 const cars=Object.keys(posts).map(key=>catalogue.find(c=>c.slug===key))
@@ -19,7 +20,7 @@ function show(n){
 const normalize = s => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')
 function slideFile(car,i){return posts[car.slug].images?.[i] || car.slug+'-'+(i+1)+'.jpg'}
 function filterCars(q){
- el('grid').innerHTML=cars.map((c,i)=>normalize([c.make,c.model,...c.spec].join(' ')).includes(normalize(q))?`<button class="card" onclick="detail(${i})"><img class="thumb" loading="lazy" src="${slideFile(c,0)}" alt=""><small>${c.spec[0]} · ${c.spec[2]}</small><h3>${c.make} ${c.model}</h3></button>`:'').join('')||'No cars found. Try another search.'
+ el('grid').innerHTML=cars.map((c,i)=>normalize([c.make,c.model,...c.spec,c.intro].join(' ')).includes(normalize(q))?`<button class="card" onclick="detail(${i})"><img class="thumb" loading="lazy" src="${slideFile(c,0)}" alt=""><small>${c.spec[0]} · ${c.spec[2]}</small><h3>${c.make} ${c.model}</h3></button>`:'').join('')||'No cars found. Try another search.'
 }
 function openPanel(title,html){el('heading').textContent=title;el('body').innerHTML=html;if(!el('modal').open)el('modal').showModal();else el('modal').querySelector('.close').focus();el('modal').scrollTop=0}
 function table(ids){return '<table>'+labels.map((label,k)=>'<tr><th>'+label+'</th>'+ids.map(i=>'<td>'+cars[i].spec[k]+'</td>').join('')+'</tr>').join('')+'</table>'}
@@ -49,3 +50,4 @@ function compare(a=current,b=(a+1)%cars.length){
 }
 function credits(){openPanel('Photography & sources',cars.map(c=>`<h3>${c.make} ${c.model}</h3><p><a href="${c.slug}-credits.txt">Slide credits and licenses</a> · <a href="${c.url}">Specifications</a></p>`).join(''))}
 show(0);filterCars('')
+
