@@ -6,10 +6,13 @@ const labels=['Year','Origin','Type','Engine','Power'], el=id=>document.getEleme
 let current=0
 function cClass(c){return c.slug==='p919'?'slide race':''}
 function pic(i,cls=''){return `<div class="pic ${cls}"><img class="${cClass(cars[i])||""}" src="${cars[i].photo}" alt="${cars[i].make} ${cars[i].model}"></div>`}
+// Stack the text panels in one grid cell so the tallest one sets the layout.
+el('story').innerHTML=`<div class="feature-text">${cars.map(c=>`<div aria-hidden="true"><small class="tag">Featured car &nbsp; / &nbsp; ${c.spec[0]}</small><h1>${c.make} <em>${c.model}</em></h1><p>${c.intro}</p></div>`).join('')}</div><button class="cta" onclick="detail(current)">View carousel</button>`
+const featurePanels=el('story').querySelectorAll('.feature-text > div')
 function show(n){
  current=n%cars.length
- const c=cars[current]
- el('story').innerHTML=`<small class="tag">Featured car &nbsp; / &nbsp; ${c.spec[0]}</small><h1>${c.make} <em>${c.model}</em></h1><p>${c.intro}</p><button class="cta" onclick="detail(current)">View carousel</button>`
+ featurePanels[current].removeAttribute('aria-hidden')
+ featurePanels.forEach((panel,i)=>{if(i!==current)panel.setAttribute('aria-hidden','true')})
  el('hero').innerHTML=pic(current,'cover')
  el('counter').innerHTML=`<span class="red">${String(current+1).padStart(2,'0')}</span> / ${String(cars.length).padStart(2,"0")}`
 }
