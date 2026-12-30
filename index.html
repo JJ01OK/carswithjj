@@ -8,26 +8,104 @@
 <meta property="og:image" content="https://jj01ok.github.io/carswithjj/f355-1.jpg">
 <meta property="og:url" content="https://jj01ok.github.io/carswithjj/">
 <style>
-*{box-sizing:border-box}body{margin:auto;width:91%;max-width:1440px;color:#201f1c;background:#faf8f2;font:16px Arial}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:86px;border-bottom:1px solid}a,button{color:inherit;cursor:pointer;text-decoration:none}button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0}nav{font-size:14px;gap:32px}nav>*:hover,footer a:hover{color:#b22f1c}.logo{font:bold 31px Georgia;letter-spacing:-2px}.logo i{font-weight:400}.red,em{color:#b3331c}main{display:grid;grid-template-columns:42% 58%;align-items:center;margin:28px 0 50px}.copy{padding:24px 7% 24px 0;min-width:0}
+*{box-sizing:border-box}
+body{margin:auto;width:91%;max-width:1440px;color:#201f1c;background:#faf8f2;font:16px Arial,sans-serif}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+a,button{color:inherit;cursor:pointer;text-decoration:none}
+button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid #b3331c;outline-offset:4px}
+.red,em{color:#b3331c}
+h1,h2,h3{font:normal clamp(48px,6.05vw,104px)/.96 Georgia,serif;letter-spacing:-.06em;margin:28px 0 20px}
+p{line-height:1.55;color:#55534d;max-width:39ch}
+small{font:12px monospace;letter-spacing:1.5px;text-transform:uppercase}
+.cta{background:#201f1c;color:white;padding:15px 21px;font-size:14px;margin-top:14px}
+.cta:hover{background:#ac311c}
+.pic{position:relative;overflow:hidden;aspect-ratio:2.15;background:#dad7ce}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 65%;display:block}
+.pic img.slide{position:absolute;height:auto;top:50%;transform:translateY(-58.7%)}
+.pic img.race{transform:translateY(-54.4%)}
+
+/* The masthead, feature and controls share one viewport. Allow extra space for large text. */
+.opening{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+header{min-height:clamp(76px,10svh,104px);border-bottom:1px solid #c4c0b6}
+.logo{font:bold clamp(30px,2.55vw,40px) Georgia,serif;letter-spacing:-.065em;white-space:nowrap}
+.logo i{font-weight:400}
+nav{font-size:14px;gap:clamp(22px,3vw,48px)}
+nav>*{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+nav>*:hover,footer a:hover{color:#b22f1c}
+main{display:grid;grid-template-columns:41% 59%;align-items:center;padding-block:clamp(28px,5svh,72px)}
+.copy{padding-right:7%;min-width:0}
 .feature-text{display:grid;grid-template-columns:minmax(0,1fr)}
 .feature-text>div{grid-area:1/1;min-width:0}
 .feature-text>div[aria-hidden="true"]{visibility:hidden}
-.visual{min-width:0}
-#hero{position:relative;aspect-ratio:2.15}
+.tag{display:flex;align-items:center;letter-spacing:.15em}
+.tag:before{content:'';width:32px;height:2px;background:#b3331c;margin-right:14px}
+h1{font-size:clamp(48px,7vw,112px);margin:clamp(18px,3.2svh,36px) 0 clamp(18px,2.8svh,30px)}
+h1 em{display:block}
+.copy p{font-size:clamp(16px,1.22vw,19px);line-height:1.6;margin:0;max-width:37ch}
+.copy .cta{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,3.6svh,38px);padding:16px 23px}
+.copy .cta:before{content:'';display:block;width:12px;height:12px;border:1.5px solid;border-radius:2px;box-shadow:3px -3px 0 -1px #201f1c,4px -4px currentColor;margin:3px 3px 0 0}
+.copy .cta:hover:before{box-shadow:3px -3px 0 -1px #ac311c,4px -4px currentColor}
+#hero{position:relative;width:100%;aspect-ratio:1.5;min-height:0}
 #hero .cover{position:absolute;inset:0;aspect-ratio:auto}
-#hero img:not(.slide){object-position:center 70%}
+#hero img:not(.slide){object-position:center 66%}
+/* Retain the original wide crop of the race photo inside its square editorial slide. */
+#hero .cover:has(.race){top:50%;bottom:auto;width:100%;aspect-ratio:2.15;transform:translateY(-50%)}
 #hero img.race{transform:translateY(-55.5%)}
-#counter{font-variant-numeric:tabular-nums}
-.controls button{flex:none}
-.tag,small{font:12px monospace;letter-spacing:1.5px;text-transform:uppercase}.tag:before{content:'';display:inline-block;width:28px;height:2px;background:#b3331c;vertical-align:middle;margin-right:12px}h1,h2,h3{font:normal  clamp(48px,6.05vw,104px)/.96 Georgia;letter-spacing:-.06em;margin:28px 0 20px}h1 em{display:block}p{line-height:1.55;color:#55534d;max-width:39ch}.cta{background:#201f1c;color:white;padding:15px 21px;font-size:14px;margin-top:14px}.cta:hover{background:#ac311c}.pic{position:relative;overflow:hidden;aspect-ratio:2.15;background:#dad7ce}.pic img{width:100%;height:100%;object-fit:cover;object-position:center 65%;display:block}.pic img.slide{position:absolute;height:auto;top:50%;transform:translateY(-58.7%)}.pic img.race{transform:translateY(-54.4%)}.controls{margin-top:14px}.controls button,.close{font-size:22px;border:1px solid #aaa69b;border-radius:50%;width:40px;height:40px}.controls button:hover,.close:hover{background:#efece4}.line{flex:1;border-top:1px solid #cac6bc}section{border-top:1px solid;padding:25px 0 55px}h2{font-size:46px;margin:0}input{border-bottom:1px solid #888;padding:10px 0;width:210px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}.card{text-align:left;align-self:start}.card:hover h3{color:#b3331c}.card small{display:block;margin-top:16px}h3{font-size:clamp(23px,2.2vw,36px);margin:10px 0}footer{border-top:1px solid;padding:28px 0;font-size:14px}dialog{padding:32px;background:#faf8f2;color:inherit;border:0;width:min(680px,94%)}dialog::backdrop{background:#141310ae}dialog .pic{margin:22px 0}dialog p{max-width:none}dialog a{text-decoration:underline}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border-bottom:1px solid #ccc6bb;padding:13px 0;text-align:left;font-size:15px}th{font-weight:400;color:#69645e}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}select{width:100%;padding:10px 0;border-bottom:1px solid} .pair div{min-width:0}.pair .pic{margin:10px 0}
-@media(max-width:760px){header{height:68px}.logo{font-size:25px}nav{gap:14px;font-size:13px}nav a:last-child{display:none}main,#grid{grid-template-columns:1fr}main{margin:16px 0 32px}.visual{grid-row:1}.copy{padding:20px 0 0}h1{font-size:12vw;margin:15px 0}h1 em{display:inline}h2{font-size:34px}.row.head{align-items:start;flex-direction:column;gap:12px}input{width:100%}dialog{padding:18px}td,th,select{font-size:13px}footer{flex-wrap:wrap}.controls{gap:10px}h3{font-size:30px}}
+.controls{padding-bottom:clamp(24px,4.7svh,58px);gap:14px}
+#counter{font-size:14px;letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line{flex:1;border-top:1px solid #cac6bc;margin-inline:12px}
+.controls button,.close{display:grid;place-items:center;border:1px solid #aaa69b;border-radius:50%;width:48px;height:48px;font-size:22px;flex:none}
+.controls button:hover,.close:hover{color:white;background:#201f1c;border-color:#201f1c}
+@media(min-width:761px) and (max-aspect-ratio:5/4){
+  #hero{aspect-ratio:1.19}
+}
+@media(min-width:761px) and (min-aspect-ratio:17/10){
+  #hero{aspect-ratio:1.84}
+  main{padding-block:24px}
+  h1{font-size:min(6.6vw,13svh)}
+}
+@media(max-width:760px){
+  header{min-height:66px}
+  .logo{font-size:clamp(23px,6.3vw,30px)}
+  nav{gap:clamp(12px,3.7vw,22px);font-size:14px}
+  nav a:last-child{display:none}
+  main{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:clamp(22px,4svh,38px);padding-block:24px}
+  #hero{grid-row:1;aspect-ratio:1.6}
+  .copy{padding:0}
+  .tag{font-size:12px}
+  h1{font-size:clamp(34px,10.55vw,70px);margin:16px 0}
+  h1 em{display:inline}
+  .copy p{max-width:48ch;line-height:1.5}
+  .copy .cta{margin-top:20px;padding:14px 20px}
+  .controls{gap:10px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  .controls button{width:44px;height:44px}
+  .line{margin-inline:6px}
+}
+@media(max-width:760px) and (max-height:730px){
+  main{padding-block:16px;row-gap:18px}
+  #hero{aspect-ratio:2.15}
+  h1{margin:12px 0}
+  .copy .cta{margin-top:15px}
+  .controls{padding-bottom:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .controls button,nav>*,.cta{transition:color .18s,background-color .18s,border-color .18s}
+  #hero img,.feature-text>div:not([aria-hidden]){animation:reveal .25s ease}
+  @keyframes reveal{from{opacity:.45}to{opacity:1}}
+}
 
+/* Archive and post viewer */
+section{border-top:1px solid;padding:25px 0 55px}h2{font-size:46px;margin:0}input{border-bottom:1px solid #888;padding:10px 0;width:210px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}.card{text-align:left;align-self:start}.card:hover h3{color:#b3331c}.card small{display:block;margin-top:16px}h3{font-size:clamp(23px,2.2vw,36px);margin:10px 0}footer{border-top:1px solid;padding:28px 0;font-size:14px}dialog{padding:32px;background:#faf8f2;color:inherit;border:0;width:min(680px,94%)}dialog::backdrop{background:#141310ae}dialog .pic{margin:22px 0}dialog p{max-width:none}dialog a{text-decoration:underline}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border-bottom:1px solid #ccc6bb;padding:13px 0;text-align:left;font-size:15px}th{font-weight:400;color:#69645e}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}select{width:100%;padding:10px 0;border-bottom:1px solid} .pair div{min-width:0}.pair .pic{margin:10px 0}
+
+@media(max-width:760px){h2{font-size:34px}.row.head{align-items:start;flex-direction:column;gap:12px}input{width:100%}dialog{padding:18px}td,th,select{font-size:13px}footer{flex-wrap:wrap}h3{font-size:30px}}
 .close{flex-shrink:0}dialog h2{font-size:clamp(26px,6vw,40px)}
 dialog a{display:inline-block;margin:4px 0}
 dialog[open]{overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
 .pic:has(.race){aspect-ratio:2.15}
-@media(max-width:760px){input,select{font-size:16px}.controls button,.close{width:44px;height:44px}}
+@media(max-width:760px){input,select{font-size:16px}.close{width:44px;height:44px}}
 
 .thumb{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#171717}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin:30px auto}
@@ -38,13 +116,32 @@ dialog:has(.spread){width:min(1000px,96%);max-height:94dvh}
 .turn button{height:48px;font-size:14px}.turn button:hover,summary:hover{color:#b3331c}
 #caption{white-space:pre-line;overflow-wrap:anywhere}
 details{border-block:1px solid #bbb;margin:18px 0;padding:14px 0}summary{cursor:pointer}
-@media(max-width:760px){.spread{display:block}#frame{max-height:64svh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}nav{gap:10px}.logo{font-size:24px}}
+@media(max-width:760px){.spread{display:block}#frame{max-height:64svh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}}
 @media(max-width:420px){td,th{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}dialog .row{gap:8px}}
 .thumb[src="p919-cover.png"]{background:linear-gradient(#c4c4c6 10%,#9b9a9e 90%)}
 </style>
-<header><a class="logo" href="#">Cars <i>with</i> JJ<span class="red">.</span></a><nav><a href="#archive">Archive</a><button onclick="compare()">Compare</button><a href="https://www.instagram.com/carswithjj_/">Instagram</a></nav></header>
-<main><div class="copy" id="story" aria-live="polite"></div><div class="visual"><div id="hero"></div><div class="row controls"><small id="counter"></small><div class="line"></div><button aria-label="Previous car" onclick="show(current+cars.length-1)">←</button><button aria-label="Next car" onclick="show(current+1)">→</button></div></div></main>
+<body>
+<div class="opening">
+  <header>
+    <a class="logo" href="#">Cars <i>with</i> JJ<span class="red">.</span></a>
+    <nav aria-label="Site">
+      <a href="#archive">Archive</a>
+      <button onclick="compare()">Compare</button>
+      <a href="https://www.instagram.com/carswithjj_/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.5" cy="6.5" r="1" stroke="none" fill="currentColor"/></svg>Instagram</a>
+    </nav>
+  </header>
+  <main aria-label="Featured cars">
+    <div class="copy" id="story" aria-live="polite"></div>
+    <div id="hero"></div>
+  </main>
+  <div class="row controls" role="group" aria-label="Featured car controls">
+    <small id="counter"></small>
+    <div class="line"></div>
+    <button aria-label="Previous car" onclick="show(current+cars.length-1)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+    <button aria-label="Next car" onclick="show(current+1)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</div>
 <section id="archive"><div class="row head"><h2>The archive</h2><input type="search" aria-label="Search cars" placeholder="Search make or model" oninput="filterCars(this.value)"></div><div id="grid"></div></section>
 <footer><a href="https://www.instagram.com/carswithjj_/">@carswithjj_</a><button onclick="credits()">Photography & sources</button></footer>
 <dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="Close" onclick="modal.close()">×</button></div><div id="body"></div></dialog>
-<script src="posts.js?v=919cover"></script><script src="cars.js?v=stable-feature-1"></script></html>
+<script src="posts.js?v=919cover"></script><script src="cars.js?v=stable-feature-1"></script></body></html>
