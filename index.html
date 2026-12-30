@@ -33,11 +33,12 @@ body:has(dialog[open]){overflow:hidden}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin:30px auto}
 dialog:has(.spread){width:min(1000px,96%);max-height:94dvh}
 .spread{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:32px;margin-top:20px}
-#frame{display:block;width:100%;height:min(62dvh,590px);background:#141414;object-fit:contain;touch-action:pan-y pinch-zoom}
+.spread>div:first-child{width:fit-content;min-width:0;max-width:100%;margin-inline:auto}
+#frame{display:block;width:auto;height:auto;max-width:100%;max-height:min(62svh,590px);margin-inline:auto;touch-action:pan-y pinch-zoom}
 .turn button{height:48px;font-size:14px}.turn button:hover,summary:hover{color:#b3331c}
 #caption{white-space:pre-line;overflow-wrap:anywhere}
 details{border-block:1px solid #bbb;margin:18px 0;padding:14px 0}summary{cursor:pointer}
-@media(max-width:760px){.spread{display:block}#frame{height:auto;aspect-ratio:4/5;max-height:64dvh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}nav{gap:10px}.logo{font-size:24px}}
+@media(max-width:760px){.spread{display:block}#frame{max-height:64svh}#grid{gap:12px}.card small{letter-spacing:0}.card h3{font-size:22px}.info{margin-top:16px}nav{gap:10px}.logo{font-size:24px}}
 @media(max-width:420px){td,th{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}dialog .row{gap:8px}}
 .thumb[src="p919-cover.png"]{background:linear-gradient(#c4c4c6 10%,#9b9a9e 90%)}
 </style>
